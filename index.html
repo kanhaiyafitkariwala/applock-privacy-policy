@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>App Lock privacy policy</title>
-<meta name="description" content="Privacy policy for the App Lock app for Android (com.applock.app). The app collects nothing and sends nothing.">
+<title>Keepgate privacy policy</title>
+<meta name="description" content="Privacy policy for the Keepgate app for Android (com.applock.app). The app collects nothing and sends nothing.">
 <link rel="canonical" href="https://kanhaiyafitkariwala.github.io/applock-privacy-policy/">
 <style>
 :root { color-scheme: light dark; }
@@ -36,23 +36,23 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 </head>
 <body>
 <main>
-<div><h1 id="app-lock-privacy-policy">App Lock privacy policy</h1>
+<div><h1 id="keepgate-privacy-policy">Keepgate privacy policy</h1>
 <p>Effective 28 December 2026</p>
-<p>App Lock puts a lock in front of the apps you choose. It works on your phone alone.</p>
+<p>Keepgate puts a lock in front of the apps you choose. It works on your phone alone.</p>
 <h2 id="the-short-version">The short version</h2>
-<p><strong>App Lock does not collect your information, and it cannot send it anywhere.</strong></p>
+<p><strong>Keepgate does not collect your information, and it cannot send it anywhere.</strong></p>
 <p>The app has no internet permission at all, so it has no way to reach a server. There is no account, no sign in, no ads, no analytics, and no third party code. What the app knows stays in its own private storage on your phone.</p>
 <h2 id="what-it-stores-on-your-phone">What it stores on your phone</h2>
 <ul>
 <li>Your unlock. A PIN is kept only as a hash, a one way scrambled value. The app can check it, but it cannot show it back to you.</li>
 <li>Your recovery code, kept encrypted with a key that Android's keystore holds on your phone.</li>
 <li>The apps you locked, and the apps you said should never ask for the lock.</li>
-<li>Your settings, such as the theme, the sound, and how long one unlock lasts.</li>
+<li>Your settings, such as the theme, the sound, how long one unlock lasts, and how long photos of wrong tries are kept.</li>
 <li>A record of wrong unlock attempts: which app, when, and a photo if you turned that on.</li>
 </ul>
 <h2 id="what-the-app-can-see-and-why">What the app can see, and why</h2>
 <ul>
-<li>The app in front of you. Android's accessibility service tells App Lock the name of the app on screen, and usage access answers the same question as a backup. The app does not read your screen: no text, no taps, no typing.</li>
+<li>The app in front of you. Android's accessibility service tells Keepgate the name of the app on screen, and usage access answers the same question as a backup. The app does not read your screen: no text, no taps, no typing.</li>
 <li>Your installed apps. It needs the list so you can pick which apps to lock.</li>
 <li>The camera, only when you turn on photos after wrong tries.</li>
 <li>Drawing over other apps, so the lock screen can appear on top of a locked app.</li>
@@ -62,18 +62,20 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 <h2 id="nothing-is-shared">Nothing is shared</h2>
 <p>The developer never sees your PIN, your recovery code, your locked app list, or your photos. Nothing is sold, shared, or sent to anyone. Android's automatic backup is turned off for this app, so its data is not copied to a cloud backup either.</p>
 <h2 id="photos-of-wrong-tries">Photos of wrong tries</h2>
-<p>If you turn this on, App Lock takes a photo with the front camera after two wrong attempts. The photo is saved in the app's private storage, which other apps cannot open. You can look at it, share it, or delete it in Who tried. A photo leaves the app only when you tap Share and choose an app yourself.</p>
+<p>If you turn this on, Keepgate takes a photo with the front camera after the number of wrong tries you choose: one, two, or three. The photo is saved in the app's private storage, which other apps cannot open.</p>
+<p>Photos are deleted automatically after 30 days by default. You can change that in Settings. Keepgate keeps at most 40 photos at once.</p>
+<p>You can look at a photo, share it, or delete it in Who tried. A photo leaves the app only when you tap Share and choose an app yourself.</p>
 <h2 id="deleting-what-it-holds">Deleting what it holds</h2>
 <ul>
-<li>Delete photos in Who tried.</li>
+<li>Delete photos in Who tried. Photos also delete themselves after the time you set, 30 days by default.</li>
 <li>Change or reset your unlock in Settings.</li>
-<li>Uninstall App Lock. Everything it stored is deleted with it.</li>
+<li>Uninstall Keepgate. Everything it stored is deleted with it.</li>
 </ul>
 <h2 id="changes-to-this-policy">Changes to this policy</h2>
 <p>If this policy changes, the new version appears on this page with a new date.</p>
 <h2 id="contact">Contact</h2>
-<p>App Lock is made by Kanhaiya Kumar Fitkariwala. For any question about privacy, write to <a href="mailto:fitkariwalakanhaiyakumar@gmail.com">fitkariwalakanhaiyakumar@gmail.com</a>.</p>
-<p>This policy covers App Lock for Android, package <code>com.applock.app</code>. Last updated 28 December 2026.</p></div>
+<p>Keepgate is made by Kanhaiya Kumar Fitkariwala. For any question about privacy, write to <a href="mailto:fitkariwalakanhaiyakumar@gmail.com">fitkariwalakanhaiyakumar@gmail.com</a>.</p>
+<p>This policy covers Keepgate for Android, package <code>com.applock.app</code>. Last updated 28 December 2026.</p></div>
 </main>
 </body>
 </html>
