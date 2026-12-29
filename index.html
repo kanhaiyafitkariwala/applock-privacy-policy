@@ -59,7 +59,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 <li>Your installed apps. It needs the list so you can pick which apps to lock.</li>
 <li>The camera, only when you turn on photos after wrong tries.</li>
 <li>Drawing over other apps, so the lock screen can appear on top of a locked app.</li>
-<li>Notifications, to tell you when protection is off, and, when you turn on Hide what locked apps' notifications say, to stand in for a locked app's notification (see Notification access).</li>
+<li>Notifications. Keepgate posts its own, to tell you when protection is off. If you turn on Hide what locked apps' notifications say, Android also hands it every notification on the phone, so it can stand in for a locked app's; that is described under Notification access.</li>
 <li>Starting after a restart and staying awake, so the lock keeps working after you reboot the phone or leave it idle.</li>
 </ul>
 <h2 id="accessibility-what-it-is-used-for">Accessibility: what it is used for</h2>
@@ -68,8 +68,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 <p>The only time it captures the screen is a picture you ask for. In a problem report, Keepgate can take a picture of whatever is on the screen, ten seconds after you tap the button, so you can send it to the person who made Keepgate. The report screen tells you which app the picture shows, so you can decide whether to send it, and you can remove it. At no other time is a picture taken, and never on its own.</p>
 <p>Before any of this is switched on, Keepgate shows you a screen in the app that explains it in these words, and its Agree button is the only thing that opens Android's accessibility page. You can turn it off whenever you like, in Android Settings under Accessibility, Keepgate. Once it is off, locked apps open without asking, and your unlock and your app list are kept.</p>
 <h2 id="notification-access">Notification access</h2>
-<p>If you turn on Hide what locked apps' notifications say, Keepgate asks Android for access to your notifications. With that access Keepgate can see notifications from every app on your phone, not only the apps you have locked. It reads two things from a notification: which app posted it, and whether it is an ongoing one, such as a music player or a download. It never reads the notification's text, its title, or anything else it says. When a notification comes from an app you have locked and is not ongoing, Keepgate cancels it and puts one of its own in its place, showing that app's name and the words Notification hidden.</p>
-<p>Nothing about a notification is written down, stored, kept after it is replaced, counted, or sent anywhere. Turn the switch off and Keepgate stops reading notifications, and the access can also be taken away in Android Settings.</p>
+<p>Keepgate can hide what a locked app's notifications say, so that a message from a locked app does not show on the lock screen. It is off unless you turn it on, in Settings, under Hide what locked apps' notifications say. When you turn it on, Keepgate asks Android for access to your notifications.</p>
+<p>With that access, Android hands Keepgate every notification posted on the phone, from every app, not only the apps you have locked. That is the only form this access comes in; it cannot be narrowed to some apps. Keepgate uses them for one thing: when a notification comes from an app you have locked and is not an ongoing one, such as a music player or a download, it cancels that notification and puts one of its own in its place, showing the app's name and the words Notification hidden. Every other notification is left alone.</p>
+<p>It does not read what a notification says. It reads which app posted it and whether it is ongoing, and nothing else: not the text, not the title, not who sent it. Nothing about a notification is written down, stored, kept after it is replaced, counted, or sent anywhere, and Keepgate has no internet permission, so nothing about a notification can leave the phone. Turn the switch off and Keepgate does nothing with a notification it is handed; the access can also be taken away in Android Settings.</p>
 <h2 id="problem-reports">Problem reports</h2>
 <p>Settings has a Report a problem button. It gathers what the person who made Keepgate needs to find a fault, and it shows you all of it on the screen before anything is sent.</p>
 <p>A report can carry the Keepgate build, the phone's make and model, the Android version, the kind of unlock you use (a PIN, a pattern, a password or the phone's own screen lock, never the unlock itself), whether protection is on, whether the phone's own screen lock is set, whether battery optimisation is off for Keepgate, how many apps you have locked (never which ones), and the last sixty things Keepgate did, which are one-line events such as "lock screen shown" and are kept in memory only.</p>
@@ -80,6 +81,13 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 <h2 id="what-leaves-the-phone">What leaves the phone</h2>
 <p>Nothing leaves your phone on its own. Keepgate has no internet permission at all, so it cannot open a connection, and it cannot send a report, a picture or anything else by itself. The only things that can leave are the ones you send yourself: a problem report you send from your own mail app, and a photo of a wrong try that you tap Share on and choose where to send.</p>
 <p>The developer never sees your PIN, your recovery code, your locked app list, or your photos. Nothing is sold or shared with anyone. Android's automatic backup is turned off for this app, so its data is not copied to a cloud backup either.</p>
+<h2 id="what-keepgate-does-not-protect">What Keepgate does not protect</h2>
+<p>Keepgate protects the apps on the phone it was set up on, in the profile it was set up in. It does not reach further than that.</p>
+<ul>
+<li>A second user, a guest profile or a work profile on the same phone is not protected by it. Apps in that profile open normally until someone installs Keepgate there and sets it up with its own unlock.</li>
+<li>A cloned copy of Keepgate, made by another app that copies apps, is a separate install with its own settings. It protects nothing until someone sets it up.</li>
+<li>Uninstalling Keepgate, clearing its data in Android Settings, or removing it from the store takes the protection away completely. The unlock and the list of locked apps are deleted with it, and every app opens normally again.</li>
+</ul>
 <h2 id="photos-of-wrong-tries">Photos of wrong tries</h2>
 <p>If you turn this on, Keepgate takes a photo with the front camera after the number of wrong tries you choose: one, two, or three. The photo is saved in the app's private storage, which other apps cannot open.</p>
 <p>Photos are deleted automatically after 30 days by default. You can change that in Settings. Keepgate keeps at most 40 photos at once.</p>
