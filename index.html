@@ -39,6 +39,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 <div><h1 id="keepgate-privacy-policy">Keepgate privacy policy</h1>
 <p>Effective 29 December 2026</p>
 <p>Keepgate puts a lock in front of the apps you choose. It works on your phone alone.</p>
+<p>To know which app is in front, Keepgate reads that app's name from the window itself when its own record and Android's report disagree. It never reads what is on the screen.</p>
 <h2 id="the-short-version">The short version</h2>
 <p><strong>Keepgate does not collect your information, and it cannot send it anywhere.</strong></p>
 <p>The app has no internet permission at all, so it has no way to reach a server. There is no account, no sign in, no ads, no analytics, and no third party code. What the app knows stays in its own private storage on your phone.</p>
@@ -54,7 +55,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 </ul>
 <h2 id="what-the-app-can-see-and-why">What the app can see, and why</h2>
 <ul>
-<li>The app in front of you. Android's accessibility service tells Keepgate the name of the app that just opened, so it can show the lock screen for the apps you chose and stay out of the way for every other app. Usage access answers the same question as a backup. Keepgate is not allowed to read what is on the screen: no text, no buttons, no typing, no passwords. The one exception is the single picture you ask for in a problem report, described below.</li>
+<li>The app in front of you. Android's accessibility service tells Keepgate the name of the app that just opened, so it can show the lock screen for the apps you chose and stay out of the way for every other app. Usage access answers the same question as a backup. Keepgate does not read what is on the screen: no text, no buttons, no typing, no passwords. The one exception is the single picture you ask for in a problem report, described below.</li>
 <li>Your installed apps. It needs the list so you can pick which apps to lock.</li>
 <li>The camera, only when you turn on photos after wrong tries.</li>
 <li>Drawing over other apps, so the lock screen can appear on top of a locked app.</li>
@@ -63,7 +64,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 </ul>
 <h2 id="accessibility-what-it-is-used-for">Accessibility: what it is used for</h2>
 <p>Keepgate uses Android's accessibility service for two things. The name of the app that just opened, so it can show your lock screen for the apps you chose to lock and stay out of the way for every other app. And, only when you ask for one in a problem report, a picture of the screen.</p>
-<p>It does not read what is on your screen. Keepgate never asks Android for the ability to read window content, so it cannot see the text on a screen, the buttons on it, what you type, or a password. It cannot tap or type for you, and it does not use the service for anything else.</p>
+<p>It does not read what is on your screen. Android shows its own warning that Keepgate can read all text on the screen, because the service asks the window which app it belongs to when Keepgate's own record and Android's usage report disagree. It reads only that app's package name: no text on the screen, no buttons, no typing, no password. It cannot tap or type for you, and it does not use the service for anything else.</p>
 <p>The only time it captures the screen is a picture you ask for. In a problem report, Keepgate can take a picture of whatever is on the screen, ten seconds after you tap the button, so you can send it to the person who made Keepgate. The report screen tells you which app the picture shows, so you can decide whether to send it, and you can remove it. At no other time is a picture taken, and never on its own.</p>
 <p>Before any of this is switched on, Keepgate shows you a screen in the app that explains it in these words, and its Agree button is the only thing that opens Android's accessibility page. You can turn it off whenever you like, in Android Settings under Accessibility, Keepgate. Once it is off, locked apps open without asking, and your unlock and your app list are kept.</p>
 <h2 id="notification-access">Notification access</h2>
