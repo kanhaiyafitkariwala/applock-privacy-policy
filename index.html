@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keepgate privacy policy</title>
-<meta name="description" content="Privacy policy for the Keepgate app for Android (com.applock.app). The app collects nothing and sends nothing.">
+<meta name="description" content="Privacy policy for the Keepgate app for Android (com.keepgate.app). The app collects nothing and sends nothing.">
 <link rel="canonical" href="https://kanhaiyafitkariwala.github.io/applock-privacy-policy/">
 <style>
 :root { color-scheme: light dark; }
@@ -37,7 +37,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 <body>
 <main>
 <div><h1 id="keepgate-privacy-policy">Keepgate privacy policy</h1>
-<p>Effective 30 December 2026</p>
+<p>Effective 31 December 2026</p>
 <p>Keepgate puts a lock in front of the apps you choose. It works on your phone alone.</p>
 <p>To know which app is in front, Keepgate reads that app's name from the window itself when its own record and Android's report disagree. It never reads what is on the screen.</p>
 <h2 id="the-short-version">The short version</h2>
@@ -49,11 +49,13 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 <li>Your unlock. A PIN, a pattern or a password is kept only as a hash: a one way scrambled value, made with a random salt, that can be checked but not turned back into what you chose.</li>
 <li>Your recovery code, kept encrypted with a key that Android's keystore holds on your phone.</li>
 <li>The apps you locked, and the apps you said should never ask for the lock.</li>
+<li>If Android ever hands Keepgate an empty settings file, one copy of the file it found, kept under the name keepgate-damaged- with the time, so a fault can be looked at instead of losing everything. It holds the same things the settings file does and sits in the same private storage.</li>
 <li>Your settings: the theme, the sound, how long one unlock lasts, how long photos of wrong tries are kept, the times when the lock applies, and the message the lock screen shows if you wrote one.</li>
-<li>A record of wrong tries, up to 60 lines, each with the time. A line says the app and the number of tries where there is one: wrong unlocks on a locked app, wrong unlocks and wrong fingerprints on Keepgate's own settings, and someone leaving a lock screen after a wrong try. That list also holds the photos.</li>
+<li>A record of wrong tries, up to 60 lines, each with the time. A line says the app and the number of tries where there is one: wrong unlocks on a locked app, wrong unlocks and wrong fingerprints on Keepgate's own settings, and someone leaving a lock screen after a wrong try. It holds no photos; the next bullet is about those.</li>
 <li>Photos of wrong tries, if you turned them on.</li>
-<li>The last 40 builds of Keepgate that have run on this phone, one line each, which the About page shows.</li>
-<li>A problem report's picture, in Keepgate's own temporary storage, until you remove it or the report screen opens again.</li>
+<li>The builds of Keepgate that have run on this phone, the last 40, one line each with the date and time. Nothing shows this list and it is never sent.</li>
+<li>A problem report's picture, in Keepgate's own private storage, until you remove it on the report screen or take a new picture, which deletes the old one first.</li>
+<li>If locking apps installed later is on, the names of the apps Keepgate has already seen on this phone, so an app that is new can be told apart from one that was there before.</li>
 <li>If hiding notifications is on, the name of the last app whose notification Keepgate could not stand in for, so the Check everything page can tell you which app it was. It is cleared the next time a stand-in works.</li>
 </ul>
 <p>The words of a report are not saved in Keepgate's own storage.</p>
@@ -61,7 +63,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 <ul>
 <li>The app in front of you. Android's accessibility service tells Keepgate the name of the app that just opened, so it can show the lock screen for the apps you chose and stay out of the way for every other app. Usage access answers the same question as a backup: it reads Android's own record of which app moved to the front in the last ten seconds, and only the app's package name. Keepgate does not read what is on the screen: no text, no buttons, no typing, no passwords. The one exception is the single picture you ask for in a problem report, described below.</li>
 <li>Your installed apps. It needs the list so you can pick which apps to lock.</li>
-<li>The camera, only when you turn on photos after wrong tries. Take a test photo now, in Settings, uses the same setting and saves its photo into the same list.</li>
+<li>The camera, only when you turn on photos after wrong tries.</li>
 <li>Drawing over other apps, so the lock screen can appear on top of a locked app.</li>
 <li>Notifications. Keepgate posts its own, to tell you when protection is off. If you turn on Hide what locked apps' notifications say, Android also hands it every notification on the phone, so it can stand in for a locked app's; that is described under <a href="#notification-access">Notification access</a>.</li>
 <li>Starting after a restart and staying awake, so the lock keeps working after you reboot the phone or leave it idle.</li>
@@ -70,8 +72,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 <p>Keepgate uses Android's accessibility service for two things. The name of the app that just opened, so it can show your lock screen for the apps you chose to lock and stay out of the way for every other app. And, only when you ask for one in a problem report, a picture of the screen.</p>
 <p>It does not read what is on your screen. Android shows its own warning that Keepgate can read all text on the screen, because the service asks the window which app it belongs to when Keepgate's own record and Android's usage report disagree. It reads only that app's package name: no text on the screen, no buttons, no typing, no password. It cannot tap or type for you, and it does not use the service for anything else.</p>
 <p>The only time it captures the screen is a picture you ask for. In a problem report, Keepgate takes a picture of whatever is on the screen ten seconds after you tap the button, so you can switch to the screen with the problem first and send it to the person who made Keepgate. The report screen tells you which app the picture shows, so you can decide whether to send it, and you can remove it. At no other time is a picture taken, and never on its own.</p>
-<p>Taking that picture needs Android 11 or later. On an earlier Android the service cannot take one at all, and the report says so. Keepgate's own screens cannot be photographed, so a picture taken while the report screen is in front comes out blank or not at all, and the report screen says so.</p>
-<p>Before any of this is switched on, Keepgate shows you a screen headed "Before you turn on Keepgate's accessibility service", in the app's own words: what the service reads, what it does not read, what is kept, the picture a report can take and when it is not taken, how to switch the service off, and what stops working without it. Its Agree button is the only thing in Keepgate that opens Android's accessibility page, and there is no separate step after it.</p>
+<p>Taking that picture needs Android 11 or later. On an earlier Android the service cannot take one at all, and the report says so. The screens that show your unlock, your recovery code or your photos keep themselves out of screenshots: the lock screen, the unlock check, Who tried, a photo, the recovery code, setup and recovery, and the report screen. A picture taken while one of those is in front comes out blank or not at all, and the report screen says so. The rest of Keepgate's own screens can be photographed, and a picture taken on one of them shows Keepgate. The report tells you which app the picture shows, so you can see that before you send it.</p>
+<p>Before any of this is switched on, Keepgate shows you a screen headed "Before you turn on Keepgate's accessibility service", in the app's own words: what the service reads, what it does not read, what is kept, the picture a report can take and when it is not taken, how to switch the service off, and what stops working without it. Its Agree button opens Android's accessibility page. So do the two shortcuts for it, on Check everything and on the main screen. There is no separate step after any of them.</p>
 <p>You can turn it off whenever you like, in Android Settings, then Accessibility, then Downloaded apps, then Keepgate. Keepgate cannot turn it off for you. Once it is off, locked apps open without asking, and your unlock and your app list are kept.</p>
 <h2 id="notification-access">Notification access</h2>
 <p>Keepgate can hide what a locked app's notifications say, so that a message from a locked app does not show on the lock screen. It is off unless you turn it on, in Settings, under Hide what locked apps' notifications say. When you turn it on, Keepgate asks Android for access to your notifications.</p>
@@ -80,11 +82,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 <p>It does not read what a notification says. It reads which app posted it and whether it is ongoing, and nothing else: not the text, not the title, not who sent it. No notification text is written down, stored, counted or sent anywhere, and Keepgate has no internet permission, so nothing about a notification can leave the phone. The one thing it keeps about a notification is the name of the last app whose notification it could not stand in for, so the Check everything page can name it; that is the app's name only, it is cleared the next time a stand-in works, and it goes no further. Turn the switch off and Keepgate does nothing with a notification it is handed; the access can also be taken away in Android Settings.</p>
 <h2 id="problem-reports">Problem reports</h2>
 <p>Settings has a Report a problem button. It gathers what the person who made Keepgate needs to find a fault, and it shows you all of it on the screen before anything is sent.</p>
-<p>A report can carry the Keepgate build, the phone's make and model, the Android version, the kind of unlock you use (a PIN, a pattern, a password or the phone's own screen lock, never the unlock itself), whether protection is on, whether the phone's own screen lock is set, whether battery optimisation is off for Keepgate, how many apps you have locked (never which ones), and the last 60 things Keepgate did, which are one-line events such as "lock screen shown" and are kept in memory only.</p>
-<p>A report never includes your unlock, your recovery code, the names of your apps, what an app showed you, or any notification text.</p>
+<p>A report can carry the Keepgate build and when it was built, the phone's make and model, the Android version, the kind of unlock you use (a PIN, a pattern, a password or the phone's own screen lock, never the unlock itself), whether protection is on, whether Android lets Keepgate draw over other apps, whether usage access is allowed, whether the accessibility service is answering, whether the part that runs in the background is answering, that Keepgate does not use device admin, whether the phone's own screen lock is set, whether battery optimisation is off for Keepgate, how many apps you have locked (never which ones), and the last 60 things Keepgate did, which are one-line events such as "lock screen shown" and are kept in memory only.</p>
+<p>A report never includes your unlock, your recovery code, the names of your apps, or any notification text. It can carry one picture of the screen, described below, and that picture shows whatever was on the screen, so it is worth looking at before you send.</p>
 <p>A report can also carry one picture of the screen, and never more than one. It is taken ten seconds after you tap the button, so you can switch to the screen with the problem first. The report screen tells you which app the picture shows, and you can remove it before sending. A picture can fail: if you stay on Keepgate's own report screen, it comes out blank or not at all, and the report screen says so.</p>
 <p>Keepgate does not send the report. It opens your mail app with the report already written and addressed to keepgate.support@gmail.com, and nothing is sent until you tap Send in that app. If no mail app can take the report, the words are copied to the clipboard instead, so you can paste them into a message yourself; the copy is taken off the clipboard the next time you come back to Keepgate.</p>
-<p>The picture is kept in Keepgate's own temporary storage until you remove it, the report screen opens again, or Android clears the app's temporary files.</p>
+<p>The picture is kept in Keepgate's own private storage. It is deleted when you tap Remove the picture, and it is deleted when you take a new picture, which clears the old one before the ten seconds start. Nothing else deletes it.</p>
 <h2 id="what-leaves-the-phone">What leaves the phone</h2>
 <p>Nothing leaves your phone on its own. Keepgate has no internet permission at all, so it cannot open a connection, and it cannot send a report, a picture or anything else by itself. These are the only things that can leave, and you start every one of them:</p>
 <ul>
@@ -92,10 +94,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 <li>A photo of a wrong try, when you tap Share on it and pick where it goes.</li>
 <li>The list of wrong tries, as plain text, when you tap Share on that page.</li>
 <li>The words of a report, when no mail app on the phone can take it: Keepgate copies them to the clipboard, and they stay there until you paste them somewhere or come back to Keepgate.</li>
-<li>Your recovery code, when you tap Copy the code on the page that shows it. It goes on the clipboard, where any app can read it, and Keepgate takes it off again the next time you come back to the app, or tells you it could not.</li>
-<li>A settings file, when you tap Save my settings to a file and pick where it goes. It can go to a cloud drive, so it is worth choosing somewhere you are happy to keep it. It holds your settings, the apps you locked and the apps you put on the never-ask list by their Android package names, and how long each locked app waits before asking again. It does not hold your unlock or your recovery code.</li>
+<li>Your recovery code, when you tap Copy the code on the page that shows it. It goes on the clipboard, where any app can read it, and Keepgate takes it off again the next time you come back to the app, or tells you it could not. To see whether it is still there before taking it off, Keepgate reads the clipboard once when one of its own screens comes to the front, which is why Android's own notice about a paste appears.</li>
+<li>This policy page, when you tap the link to it in Settings. It opens in your browser, and nothing about you goes with it.</li>
+<li>A settings file, when you tap Save my settings to a file and pick where it goes. It can go to a cloud drive, so it is worth choosing somewhere you are happy to keep it. It holds your settings, the apps you locked, the apps you put on the never-ask list, the apps the lock only applies to at certain times, and how long each locked app waits before asking again, all by their Android package names. It does not hold your unlock or your recovery code.</li>
 </ul>
-<p>The developer never sees your PIN, your recovery code, your locked app list, or your photos. Nothing is sold or shared with anyone. Android's automatic backup is turned off for this app, so its data is not copied to a cloud backup either.</p>
+<p>The developer never sees your PIN, your recovery code, or your locked app list. A photo of a wrong try stays on your phone unless you share one yourself. The one picture a report can carry is the exception: it shows whatever was on your screen, and it reaches the developer only if you send the report. Nothing is sold or shared with anyone. Android's automatic backup is turned off for this app, so its data is not copied to a cloud backup either.</p>
 <h2 id="what-keepgate-does-not-protect">What Keepgate does not protect</h2>
 <p>Keepgate protects the apps on the phone it was set up on, in the profile it was set up in. It does not reach further than that.</p>
 <ul>
@@ -108,7 +111,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 </ul>
 <h2 id="photos-of-wrong-tries">Photos of wrong tries</h2>
 <p>If you turn this on, Keepgate takes a photo with the front camera after the number of wrong tries you choose: one, two, or three, counted across all your apps. A finger that does not read is never photographed. It needs the camera allowed and a Keepgate unlock of your own; with your phone's own screen lock, Android never tells Keepgate about a refused try, so no photo is taken.</p>
-<p>A photo is also taken when you press Back after a wrong try on a lock screen. That one is silent: no shutter sound, and nothing on the screen shows it. The lock screen says "A photo was taken" on its own line once the picture is there. You can take one on demand with Take a test photo now in Settings, and it goes into the same list.</p>
+<p>A photo is also taken when you press Back after a wrong try on a lock screen. That one is silent: no shutter sound, and nothing on the screen shows it. The lock screen says "A photo was taken" on its own line once the picture is there. Nothing else takes a photo: there is no button in Settings to take one on demand.</p>
 <p>The photo is saved in the app's private storage, which other apps cannot open, with the app's name and the time kept beside it.</p>
 <p>Photos are deleted automatically after 30 days by default. You can choose 7, 30 or 90 days, or For ever, in Settings. Whatever you choose, the folder keeps at most 200 photos or 100 MB, whichever comes first, and the oldest go first.</p>
 <p>You can look at a photo, share it, or delete it in Who tried. A photo leaves the app only when you tap Share and choose an app yourself.</p>
@@ -124,7 +127,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 <p>If this policy changes, the new version appears on this page with a new date.</p>
 <h2 id="contact">Contact</h2>
 <p>Keepgate is made by Kanhaiya Kumar Fitkariwala. For any question about privacy, write to keepgate.support@gmail.com.</p>
-<p>This policy covers Keepgate for Android, package <code>com.applock.app</code>. Last updated 30 December 2026.</p>
+<p>This policy covers Keepgate for Android, package <code>com.keepgate.app</code>. Last updated 31 December 2026.</p>
 </div>
 </main>
 </body>
