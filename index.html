@@ -46,8 +46,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 <p>Nothing leaves your phone on its own. The only things that can leave are the ones you start yourself, and every one of them is listed under <a href="#what-leaves-the-phone">What leaves the phone</a>: a problem report you send from your own mail app, a photo or the list of wrong tries you share, the words of a report copied to the clipboard when no mail app can take it, your recovery code when you tap Copy the code, and a settings file you save.</p>
 <h2 id="what-it-stores-on-your-phone">What it stores on your phone</h2>
 <ul>
-<li>Your unlock. A PIN, a pattern or a password is kept only as a hash: a one way scrambled value, made with a random salt, that can be checked but not turned back into what you chose.</li>
-<li>Your recovery code, kept encrypted with a key that Android's keystore holds on your phone.</li>
+<li>Your unlock. A PIN, a pattern or a password is kept only as a hash: PBKDF2 with SHA-256, 150,000 rounds and a random salt. A hash is a one way scrambled value, so Keepgate can check what you type but cannot turn the hash back into what you chose, and neither can anyone else.</li>
+<li>Your recovery code, kept encrypted with AES/GCM under a key that Android's keystore holds on your phone. The key cannot be taken out of the keystore, so the stored copy cannot be read without it.</li>
 <li>The apps you locked, and the apps you said should never ask for the lock.</li>
 <li>If Android ever hands Keepgate an empty settings file, one copy of the file it found, kept under the name keepgate-damaged- with the time, so a fault can be looked at instead of losing everything. It holds the same things the settings file does and sits in the same private storage.</li>
 <li>Your settings: the theme, the sound, how long one unlock lasts, how long photos of wrong tries are kept, the times when the lock applies, and the message the lock screen shows if you wrote one.</li>
@@ -63,7 +63,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 <ul>
 <li>The app in front of you. Android's accessibility service tells Keepgate the name of the app that just opened, so it can show the lock screen for the apps you chose and stay out of the way for every other app. Usage access answers the same question as a backup: it reads Android's own record of which app moved to the front in the last ten seconds, and only the app's package name. Keepgate does not read what is on the screen: no text, no buttons, no typing, no passwords. The one exception is the single picture you ask for in a problem report, described below.</li>
 <li>Your installed apps. It needs the list so you can pick which apps to lock.</li>
-<li>The camera, only when you turn on photos after wrong tries.</li>
+<li>The camera, only when you turn on photos after wrong tries. It is off unless you turn it on, and Keepgate asks you on its own screen before it can use the camera.</li>
 <li>Drawing over other apps, so the lock screen can appear on top of a locked app.</li>
 <li>Notifications. Keepgate posts its own, to tell you when protection is off. If you turn on Hide what locked apps' notifications say, Android also hands it every notification on the phone, so it can stand in for a locked app's; that is described under <a href="#notification-access">Notification access</a>.</li>
 <li>Starting after a restart and staying awake, so the lock keeps working after you reboot the phone or leave it idle.</li>
